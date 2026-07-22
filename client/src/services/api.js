@@ -37,7 +37,6 @@ export const deleteEmployee = async (id) => {
   return data;
 };
 
-// Request interceptor to automatically attach authorization header
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -51,11 +50,9 @@ api.interceptors.request.use(
   },
 );
 
-// Response interceptor to handle session expiration or global errors
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // If unauthorized (401), we could optionally clear token and redirect
     if (error.response && error.response.status === 401) {
       console.warn("Session expired or unauthorized. Logging out...");
       localStorage.removeItem("token");
